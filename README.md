@@ -1,5 +1,7 @@
 # 꼬마 미로찾기 (3~6세 손가락 미로 게임)
 
+플레이: https://dung8099-mk.github.io/kids-maze-game/ (`main`에 올리면 자동으로 업데이트됨)
+
 ## 실행
 - `npm install` → `npm run dev` (같은 와이파이의 휴대폰에서 표시된 주소로 접속)
 - `npm run build` → `dist/index.html` 한 파일로 나옴 (오프라인 동작)
