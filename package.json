@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host",
     "build": "tsc && vite build",
+    "check:maps": "node scripts/check-maps.mjs",
     "preview": "vite preview --host"
   },
   "keywords": [],

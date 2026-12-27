@@ -9,6 +9,9 @@ import { CHARACTERS } from '../art/characters';
 
 export interface SceneCallbacks {
   onItem?: (collected: number, total: number) => void;
+  /** 도착한 순간 (기록 저장용) */
+  onArrive?: (stars: number) => void;
+  /** 도착 연출이 끝난 뒤 (결과 창용). 그 전에 화면을 떠나면 불리지 않는다 */
   onClear?: (stars: number) => void;
 }
 
@@ -29,6 +32,7 @@ export class GameScene {
   private staticLayer = document.createElement('canvas');
   private ro: ResizeObserver;
   private raf = 0;
+  private timers: number[] = [];
 
   // 화면 배치 (CSS 픽셀)
   private w = 0; private h = 0; private dpr = 1;
@@ -101,6 +105,7 @@ export class GameScene {
 
   destroy() {
     cancelAnimationFrame(this.raf);
+    this.timers.forEach(t => clearTimeout(t));
     this.ro.disconnect();
     this.canvas.remove();
   }
@@ -425,9 +430,10 @@ export class GameScene {
     const door = { x: (this.hosp.x - this.ox) / this.cs, y: (this.hosp.doorY - this.oy) / this.cs };
     this.exitPath = [{ x: gx, y: rows + 0.25 }, { x: door.x, y: rows + 0.25 }, door];
     sfx.siren();
-    setTimeout(() => sfx.clear(), 700);
+    this.timers.push(window.setTimeout(() => sfx.clear(), 700));
     const n = this.level.items.length, k = this.collected.size;
     const stars = n === 0 ? 3 : 1 + (k * 2 >= n ? 1 : 0) + (k === n ? 1 : 0);
+    this.cb.onArrive?.(stars);
     for (let i = 0; i < 90; i++) {
       this.particles.push({
         x: this.w / 2 + (Math.random() - 0.5) * this.w * 0.6, y: this.h * 0.35,
@@ -436,7 +442,7 @@ export class GameScene {
         color: CONFETTI[i % CONFETTI.length], life: 1,
       });
     }
-    setTimeout(() => this.cb.onClear?.(stars), 1300);
+    this.timers.push(window.setTimeout(() => this.cb.onClear?.(stars), 1300));
   }
 
   // ---------- 매 프레임 그리기 ----------

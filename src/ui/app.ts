@@ -1,9 +1,8 @@
-import { LEVELS, MAP_MODE, makeLevelSeed } from '../config/levels';
+import { LEVELS } from '../config/levels';
 import { getTheme, THEMES, UPCOMING_THEMES, ThemeDef } from '../config/themes';
 import { buildLevel } from '../game/level';
 import { GameScene } from '../game/GameScene';
-import { randomSeed } from '../core/rng';
-import { settings, progressStore } from '../services/settings';
+import { settings, progressStore, mapStore } from '../services/settings';
 import { sfx, music } from '../services/audio';
 import { speak, stopSpeaking } from '../services/voice';
 import { CHARACTERS } from '../art/characters';
@@ -19,6 +18,7 @@ export class App {
   private screen: Screen = 'home';
   private theme: ThemeDef = THEMES[0];
   private levelNo = 1;
+  private mapNo = 0;
   private scene: GameScene | null = null;
   private bar: HTMLElement;
   private main: HTMLElement;
@@ -41,7 +41,7 @@ export class App {
       const act = b.dataset.act;
       if (act === 'home') this.show('home');
       else if (act === 'levels') this.show('levels');
-      else if (act === 'restart') this.play(this.levelNo);
+      else if (act === 'restart') this.play(this.levelNo, this.mapNo);
       else if (act === 'next') this.play(this.levelNo < LEVELS.length ? this.levelNo + 1 : 1);
       else if (act === 'hint') this.scene?.showHint();
       else if (act === 'options') this.openOptions();
@@ -109,16 +109,17 @@ export class App {
     this.main.append(el);
   }
 
-  play(levelNo: number) {
+  /** mapNo를 주면 그 맵을 다시, 안 주면 이 레벨에서 아직 안 나온 맵으로 시작 */
+  play(levelNo: number, mapNo = mapStore.next(this.theme.id, levelNo)) {
     this.show('play');
     this.screen = 'play';
     this.root.dataset.screen = 'play';
     this.levelNo = levelNo;
+    this.mapNo = mapNo;
     const def = LEVELS[levelNo - 1];
-    const seed = MAP_MODE === 'sample' ? makeLevelSeed(this.theme.id, levelNo) : randomSeed();
     const t = this.theme;
     const bgv = t.backgrounds[Math.min(def.bg, t.backgrounds.length - 1)];
-    const data = buildLevel(def, seed, t.items.length, bgv.decor.length, bgv.decorDensity);
+    const data = buildLevel(def, t.id, mapNo, t.items.length, bgv.decor.length, bgv.decorDensity);
 
     const el = h(`<div class="play ${bgv.stars || bgv.dark ? 'night' : ''}" style="background:linear-gradient(${bgv.sky[0]}, ${bgv.sky[0]})">
       <div class="play-head">
@@ -135,13 +136,13 @@ export class App {
 
     this.scene = new GameScene(el.querySelector('.stage') as HTMLElement, t, data, {
       onItem: showItems,
+      onArrive: st => progressStore.record(t.id, levelNo, st),
       onClear: st => this.onClear(st),
     });
     setTimeout(() => { if (this.screen === 'play' && this.levelNo === levelNo) speak(levelNo === 1 ? t.voiceIntro : t.voiceLevel.replace('{n}', String(levelNo))); }, 400);
   }
 
   private onClear(st: number) {
-    progressStore.record(this.theme.id, this.levelNo, st);
     speak(this.theme.voiceClear);
     const last = this.levelNo >= LEVELS.length;
     const m = h(`<div class="modal"><div class="card clear">
@@ -152,7 +153,7 @@ export class App {
         <button class="big-btn ghost again">🔄 다시</button>
         <button class="big-btn go">${last ? '🏠 처음으로' : '다음 레벨 ▶'}</button>
       </div></div></div>`);
-    (m.querySelector('.again') as HTMLElement).onclick = () => { sfx.tap(); m.remove(); this.play(this.levelNo); };
+    (m.querySelector('.again') as HTMLElement).onclick = () => { sfx.tap(); m.remove(); this.play(this.levelNo, this.mapNo); };
     (m.querySelector('.go') as HTMLElement).onclick = () => { sfx.tap(); m.remove(); last ? this.show('levels') : this.play(this.levelNo + 1); };
     this.main.append(m);
   }
@@ -179,7 +180,7 @@ export class App {
     const hold = m.querySelector('.hold') as HTMLElement;
     let timer = 0;
     const start = () => { hold.classList.add('holding'); timer = window.setTimeout(() => {
-      progressStore.reset(); hold.classList.remove('holding'); hold.firstChild!.textContent = '지웠어요 ✓';
+      progressStore.reset(); mapStore.reset(); hold.classList.remove('holding'); hold.firstChild!.textContent = '지웠어요 ✓';
     }, 3000); };
     const cancel = () => { clearTimeout(timer); hold.classList.remove('holding'); };
     hold.addEventListener('pointerdown', start);
