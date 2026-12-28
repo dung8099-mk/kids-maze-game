@@ -2,6 +2,8 @@ import { settings } from './settings';
 
 /** 효과음/배경음은 Web Audio로 직접 합성 (음원 파일 없이 동작, 나중에 파일로 교체 가능) */
 let ctx: AudioContext | null = null;
+/** 효과음과 음성이 함께 쓰는 오디오 출구 (첫 터치 때 잠금 해제됨) */
+export const audioContext = ac;
 function ac(): AudioContext | null {
   if (!ctx) {
     const C = window.AudioContext || (window as any).webkitAudioContext;

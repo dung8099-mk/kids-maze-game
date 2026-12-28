@@ -8,7 +8,7 @@ export const hospitalTheme: ThemeDef = {
   guide: '아픈 친구를 태운 병원차가 병원까지 갈 수 있게 길을 따라가 주세요!',
   voiceIntro: '아픈 친구가 병원에 가야 해요. 병원차를 손가락으로 끌어서 병원까지 데려다 주세요!',
   voiceClear: '잘했어요! 아픈 친구가 병원에 도착했어요!',
-  voiceLevel: '레벨 {n}! 병원까지 가 볼까요?',
+  voiceGo: '병원까지 가 볼까요?',
   clearText: '아픈 친구가 병원에 도착했어요!',
   emoji: '🚑',
   player: A.ambulance,

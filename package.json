@@ -7,6 +7,8 @@
     "dev": "vite --host",
     "build": "tsc && vite build",
     "check:maps": "node scripts/check-maps.mjs",
+    "check:voice": "node scripts/voice-lines.mjs --check",
+    "voice-lines": "node scripts/voice-lines.mjs",
     "preview": "vite preview --host"
   },
   "keywords": [],

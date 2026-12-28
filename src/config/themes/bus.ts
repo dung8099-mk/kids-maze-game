@@ -8,7 +8,7 @@ export const busTheme: ThemeDef = {
   guide: '친구들을 태운 노란 버스가 유치원까지 갈 수 있게 길을 따라가 주세요!',
   voiceIntro: '친구들이 버스를 탔어요. 버스를 손가락으로 끌어서 유치원까지 데려다 주세요!',
   voiceClear: '잘했어요! 친구들이 유치원에 도착했어요!',
-  voiceLevel: '레벨 {n}! 유치원까지 출발!',
+  voiceGo: '유치원까지 출발!',
   clearText: '친구들이 유치원에 도착했어요!',
   emoji: '🚌',
   player: A.schoolBus,

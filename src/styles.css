@@ -77,6 +77,7 @@ button { font-family: inherit; color: inherit; cursor: pointer; border: none; }
 .tg input:checked + i { background: #3ccf7a; }
 .tg input:checked + i::after { left: 27px; }
 .parent { margin: 14px 0; padding: 10px; background: #f6f6f6; border-radius: 14px; text-align: center; }
+.credit { margin: 0 0 12px; font-size: 12px; color: #777; text-align: center; }
 .parent p { margin: 0 0 8px; font-size: 13px; }
 .hold { position: relative; overflow: hidden; padding: 10px 18px; border-radius: 12px; background: #fff; border: 2px solid #ccc; font-size: 15px; }
 .hold .bar { position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: var(--red); }

@@ -8,7 +8,7 @@ export const spaceTheme: ThemeDef = {
   guide: '로켓이 달 기지까지 갈 수 있게 반짝이는 길을 따라가 주세요!',
   voiceIntro: '우주 여행을 떠나요! 로켓을 손가락으로 끌어서 달 기지까지 데려다 주세요!',
   voiceClear: '잘했어요! 로켓이 달 기지에 도착했어요!',
-  voiceLevel: '레벨 {n}! 로켓 발사!',
+  voiceGo: '로켓 발사!',
   clearText: '로켓이 달 기지에 무사히 도착했어요!',
   emoji: '🚀',
   player: A.rocket,

@@ -25,7 +25,7 @@ export interface ThemeDef {
   guide: string;              // 화면 위 안내 문구
   voiceIntro: string;         // 시작할 때 읽어줄 말
   voiceClear: string;         // 도착했을 때 읽어줄 말
-  voiceLevel: string;         // 레벨 2부터 읽어줄 말, {n} = 레벨 번호
+  voiceGo: string;            // 레벨 2부터 "레벨 N!" 뒤에 이어서 읽어줄 말
   clearText: string;
   emoji: string;              // 홈 화면 카드용
   player: string;             // 움직이는 주인공 그림

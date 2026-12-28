@@ -8,7 +8,7 @@ export const fireTheme: ThemeDef = {
   guide: '불이 났어요! 소방차가 불난 집까지 갈 수 있게 길을 따라가 주세요!',
   voiceIntro: '불이 났어요! 소방차를 손가락으로 끌어서 불난 집까지 데려다 주세요!',
   voiceClear: '잘했어요! 소방차가 불을 껐어요!',
-  voiceLevel: '레벨 {n}! 소방차 출동!',
+  voiceGo: '소방차 출동!',
   clearText: '소방차가 도착해서 불을 껐어요!',
   emoji: '🚒',
   player: A.fireTruck,

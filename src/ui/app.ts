@@ -5,6 +5,7 @@ import { GameScene } from '../game/GameScene';
 import { settings, progressStore, mapStore } from '../services/settings';
 import { sfx, music } from '../services/audio';
 import { speak, stopSpeaking } from '../services/voice';
+import { helloLine, levelLine, VOICE_ON_LINE } from '../config/voiceLines';
 import { CHARACTERS } from '../art/characters';
 import { sprite } from '../game/sprites';
 
@@ -78,7 +79,7 @@ export class App {
       b.onclick = () => {
         sfx.tap(); settings.set({ character: c.id });
         chars.querySelectorAll('.char').forEach(x => x.classList.remove('sel')); b.classList.add('sel');
-        speak(`안녕! 나는 ${c.name}야. 같이 가자!`);
+        speak(helloLine(c.name), [`hello-${c.id}`]);
       };
       chars.append(b);
     }
@@ -139,11 +140,15 @@ export class App {
       onArrive: st => progressStore.record(t.id, levelNo, st),
       onClear: st => this.onClear(st),
     });
-    setTimeout(() => { if (this.screen === 'play' && this.levelNo === levelNo) speak(levelNo === 1 ? t.voiceIntro : t.voiceLevel.replace('{n}', String(levelNo))); }, 400);
+    setTimeout(() => {
+      if (this.screen !== 'play' || this.levelNo !== levelNo) return;
+      if (levelNo === 1) speak(t.voiceIntro, [`${t.id}-intro`]);
+      else speak(`${levelLine(levelNo)} ${t.voiceGo}`, [`level-${levelNo}`, `${t.id}-go`]);
+    }, 400);
   }
 
   private onClear(st: number) {
-    speak(this.theme.voiceClear);
+    speak(this.theme.voiceClear, [`${this.theme.id}-clear`]);
     const last = this.levelNo >= LEVELS.length;
     const m = h(`<div class="modal"><div class="card clear">
       <div class="big-stars">${'<i>★</i>'.repeat(st)}${'<i class="off">★</i>'.repeat(3 - st)}</div>
@@ -169,12 +174,13 @@ export class App {
         <p>어른 전용: 버튼을 3초 동안 꾹 누르세요</p>
         <button class="hold">기록 지우기<span class="bar"></span></button>
       </div>
+      <p class="credit">음성은 AI가 만든 목소리예요 (Supertonic 3)</p>
       <button class="big-btn close">닫기</button>
     </div></div>`);
     m.querySelectorAll<HTMLInputElement>('input[data-k]').forEach(inp => inp.onchange = () => {
       settings.set({ [inp.dataset.k!]: inp.checked });
       music.sync();
-      if (inp.dataset.k === 'voice' && inp.checked) speak('음성 안내를 켰어요');
+      if (inp.dataset.k === 'voice' && inp.checked) speak(VOICE_ON_LINE, ['voice-on']);
     });
     // 부모 잠금: 3초 길게 누르기
     const hold = m.querySelector('.hold') as HTMLElement;

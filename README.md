@@ -24,5 +24,11 @@
 ## 조작/판정 규칙
 병원차는 길 가운데 선 위로만 움직이고, 손가락 쪽으로 따라온다. 손가락이 길 밖으로 나가도 괜찮고, 벽 너머 다른 길로는 넘어가지 않는다(틀림 표시 없음).
 
+## 음성
+- `src/assets/voice/<이름>.mp3` 57개. 파일을 못 쓰면 기기 음성(TTS)으로 읽는다.
+- Supertonic 3(Supertone, OpenRAIL-M 라이선스)의 F2 목소리로 만들었다. 상업적 이용은 가능하지만 AI 음성이라고 밝혀야 해서 설정 화면에 표시한다. 지우지 말 것.
+- 문장을 바꾸면 음성도 다시 만들고(`scripts/make-voices.mjs` 맨 위 설명) `lines.json`을 갱신한다. `npm run check:voice`로 빠진 음성을 검사한다.
+- 직접 녹음한 파일로 바꾸려면 같은 이름의 mp3를 덮어쓴다.
+
 ## 앱으로 만들 때
-Capacitor로 `dist`를 감싸 iOS/안드로이드 빌드. `services/storage.ts`를 Preferences로, `services/voice.ts`를 녹음 음성 등으로 교체.
+Capacitor로 `dist`를 감싸 iOS/안드로이드 빌드. `services/storage.ts`를 Preferences로, 음성은 파일로 들어 있어 그대로 쓴다.
