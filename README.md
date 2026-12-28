@@ -26,7 +26,7 @@
 
 ## 음성
 - `src/assets/voice/<이름>.mp3` 57개. 파일을 못 쓰면 기기 음성(TTS)으로 읽는다.
-- Supertonic 3(Supertone, OpenRAIL-M 라이선스)의 F2 목소리로 만들었다. 상업적 이용은 가능하지만 AI 음성이라고 밝혀야 해서 설정 화면에 표시한다. 지우지 말 것.
+- Supertonic 3(Supertone, OpenRAIL-M 라이선스)의 F1 목소리로 만들었다. 상업적 이용은 가능하지만 AI 음성이라고 밝혀야 해서 설정 화면에 표시한다. 지우지 말 것.
 - 문장을 바꾸면 음성도 다시 만들고(`scripts/make-voices.mjs` 맨 위 설명) `lines.json`을 갱신한다. `npm run check:voice`로 빠진 음성을 검사한다.
 - 직접 녹음한 파일로 바꾸려면 같은 이름의 mp3를 덮어쓴다.
 
