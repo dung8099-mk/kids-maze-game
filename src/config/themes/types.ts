@@ -31,7 +31,8 @@ export interface ThemeDef {
   player: string;             // 움직이는 주인공 그림
   goal: string;               // 도착 지점 그림
   /** 캐릭터가 탈 자리 (주인공 그림 안의 비율 위치, size = 그림 너비 대비 얼굴 크기) */
-  rider?: { x: number; y: number; size: number };
+  /** astride: true면 얼굴만이 아니라 앉은 전신으로 올라탄다 (창문이 없는 동물용) */
+  rider?: { x: number; y: number; size: number; astride?: boolean };
   /** true면 캐릭터가 타지 않고 주인공 뒤를 따라 걷는다 (동물 친구) */
   companion?: boolean;
   goalDoor?: number;          // 도착 그림에서 문의 세로 위치 (0~1, 기본 0.78)

@@ -107,7 +107,7 @@ export const dinoTheme: ThemeDef = {
   clearText: '아기 공룡이 둥지에 도착했어요!',
   emoji: '🦕',
   player: M.babyDino, goal: M.nest, goalDoor: 0.7,
-  rider: { x: 0.47, y: 0.33, size: 0.39 },
+  rider: { x: 0.46, y: 0.33, size: 0.36, astride: true },
   items: [M.leaf, M.dinoEgg, M.footprint],
   backgrounds: [
     bg({ name: '풀숲', sky: ['#c8f0e0', '#fbffe8'], ground: '#cdeaa6', groundEdge: '#8cc46a', pathEdge: '#b98a5a', trail: '#8a5a2f',

@@ -134,8 +134,9 @@ export const jellyfish = svg('0 0 50 64', `<g ${O}><path d="M6 30 Q6 6 25 6 Q44 
 /* ---------- 공룡 ---------- */
 export const babyDino = svg('0 0 110 80', `<g ${O}>
 <path d="M10 56 Q20 50 30 52" fill="none"/>
-<path d="M8 58 Q24 40 40 44 Q54 30 68 40 L72 60 Q60 74 30 70 Q14 68 8 58 Z" fill="#7be08a"/>
-<path d="M42 44 L46 34 L52 42 L56 32 L62 40" fill="#ffd84d"/>
+<path d="M12 54 L14 43 L22 49 L26 38 L35 47" fill="#ffd84d"/>
+<path d="M6 57 Q22 43 38 45 Q52 47 68 42 L72 60 Q60 74 30 70 Q14 68 6 57 Z" fill="#7be08a"/>
+<path d="M39 45 Q51 47 63 43 L64 55 Q51 60 38 56 Z" fill="#ffb84d"/>
 <rect x="30" y="64" width="10" height="12" rx="4" fill="#7be08a"/><rect x="54" y="62" width="10" height="14" rx="4" fill="#7be08a"/>
 <path d="M66 44 Q68 20 86 18 Q104 18 104 34 Q104 46 86 46 Q74 46 70 56 Z" fill="#7be08a"/>
 </g>${eyes(90, 98, 28)}<path d="M88 38 Q94 42 100 37" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>

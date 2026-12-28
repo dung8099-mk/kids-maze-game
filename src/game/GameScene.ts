@@ -62,7 +62,7 @@ export class GameScene {
 
   private bg: BgVariant;
   private sPlayer: Sprite; private sGoal: Sprite;
-  private sHead: Sprite; private sFull: Sprite;
+  private sRider: Sprite; private sFull: Sprite;
   private walk: Pt[] = [];  // 지나온 좌표 (따라 걷는 캐릭터용)
   private sItems: Sprite[]; private sDecor: Sprite[]; private sOutside: Sprite[];
 
@@ -71,7 +71,7 @@ export class GameScene {
     this.sPlayer = sprite(theme.player);
     this.sGoal = sprite(theme.goal);
     const ch = CHARACTERS.find(c => c.id === settings.get().character) ?? CHARACTERS[0];
-    this.sHead = sprite(ch.head); this.sFull = sprite(ch.full);
+    this.sRider = sprite(theme.rider?.astride ? ch.ride : ch.head); this.sFull = sprite(ch.full);
     this.sItems = theme.items.map(sprite);
     this.sDecor = this.bg.decor.map(sprite);
     this.sOutside = this.bg.outside.map(sprite);
@@ -82,7 +82,7 @@ export class GameScene {
     this.ro.observe(host);
     this.bindInput();
     this.reset();
-    Promise.all([this.sPlayer, this.sGoal, this.sHead, this.sFull, ...this.sItems, ...this.sDecor, ...this.sOutside].map(s => s.ready)).then(() => this.renderStatic());
+    Promise.all([this.sPlayer, this.sGoal, this.sRider, this.sFull, ...this.sItems, ...this.sDecor, ...this.sOutside].map(s => s.ready)).then(() => this.renderStatic());
     this.layout();
     this.loop();
     if (location.search.includes('debug')) (window as any).__scene = this;
@@ -541,7 +541,7 @@ export class GameScene {
     if (r && this.sPlayer.img.naturalWidth) {
       const ph = sz / this.sPlayer.aspect;
       const rx = this.facingLeft ? 1 - r.x : r.x;
-      drawSprite(g, this.sHead, p.x + (rx - 0.5) * sz, p.y + wobble + (r.y - 0.5) * ph, sz * r.size);
+      drawSprite(g, this.sRider, p.x + (rx - 0.5) * sz, p.y + wobble + (r.y - 0.5) * ph, sz * r.size, !!r.astride && this.facingLeft);
     }
     g.globalAlpha = 1;
 

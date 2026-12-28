@@ -1,11 +1,11 @@
-/** 고를 수 있는 캐릭터. head = 탈것에 탈 때 (얼굴만), full = 옆에서 걸을 때 (전신) */
+/** 고를 수 있는 캐릭터. head = 탈것에 탈 때 (얼굴만), full = 옆에서 걸을 때 (전신), ride = 동물 등에 올라탈 때 (앉은 전신, 오른쪽을 봄) */
 const S = 'stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"';
 const face = (skin: string) => `<circle cx="30" cy="32" r="20" fill="${skin}" ${S}/>
 <circle cx="23" cy="33" r="2.6" fill="#333"/><circle cx="37" cy="33" r="2.6" fill="#333"/>
 <path d="M25 40 Q30 44 35 40" stroke="#333" stroke-width="2.2" fill="none" stroke-linecap="round"/>
 <circle cx="18" cy="39" r="3" fill="#ffb3b3" opacity=".8"/><circle cx="42" cy="39" r="3" fill="#ffb3b3" opacity=".8"/>`;
 
-export interface CharacterArt { id: string; name: string; head: string; full: string }
+export interface CharacterArt { id: string; name: string; head: string; full: string; ride: string }
 
 function make(id: string, name: string, back: string, front: string, skin: string, shirt: string): CharacterArt {
   const headInner = `${back}${face(skin)}${front}`;
@@ -15,7 +15,15 @@ function make(id: string, name: string, back: string, front: string, skin: strin
 <path d="M14 84 Q12 56 30 54 Q48 56 46 84 Z" fill="${shirt}"/>
 <path d="M16 64 L6 76 M44 64 L54 74" stroke-width="5"/></g>
 <g transform="translate(0,2)">${headInner}</g></svg>`;
-  return { id, name, head, full };
+  // 다리는 등 옆으로 내리고, 앞팔은 동물의 목을 잡는다. 굵은 선 + 얇은 선 = 테두리 있는 팔다리
+  const limb = (d: string, color: string, w: number) =>
+    `<path d="${d}" fill="none" stroke="#4a3b2f" stroke-width="${w + 5}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const ride = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 104">
+<path d="M17 86 Q15 58 30 56 Q45 58 43 86 Z" fill="${shirt}" ${S}/>
+${limb('M29 83 L41 85 L39 95', '#555', 8)}<path d="M33 101 Q33 94 40 95 Q49 96 49 101 Z" fill="#ff6b6b" ${S}/>
+<circle cx="52" cy="74" r="4" fill="${skin}" ${S}/>${limb('M33 67 L46 73', shirt, 6)}
+<g transform="translate(0,4)">${headInner}</g></svg>`;
+  return { id, name, head, full, ride };
 }
 
 export const CHARACTERS: CharacterArt[] = [
