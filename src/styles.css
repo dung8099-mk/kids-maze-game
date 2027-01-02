@@ -94,8 +94,8 @@ button { font-family: inherit; color: inherit; cursor: pointer; border: none; }
 .sec { margin: 10px 0 0; font-size: 18px; }
 .chars { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 520px; }
 @media (max-width: 420px) { .chars { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.char { background: #fff; border-radius: 18px; padding: 8px 4px 6px; box-shadow: 0 4px 0 #d6e6f2; display: flex; flex-direction: column; align-items: center; min-height: 92px; }
-.char img { width: 44px; height: 70px; object-fit: contain; }
+.char { background: #fff; border-radius: 18px; padding: 8px 4px 6px; box-shadow: 0 4px 0 #d6e6f2; display: flex; flex-direction: column; align-items: center; min-height: 84px; }
+.char img { width: 56px; height: 56px; object-fit: contain; }
 .char small { font-size: 13px; font-weight: 700; }
 .char.sel { outline: 4px solid var(--yellow); background: #fff8d6; }
 .home .start { margin: 4px 0; }

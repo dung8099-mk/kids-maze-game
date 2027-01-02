@@ -9,7 +9,7 @@ export interface CharacterArt { id: string; name: string; head: string; full: st
 
 function make(id: string, name: string, back: string, front: string, skin: string, shirt: string): CharacterArt {
   const headInner = `${back}${face(skin)}${front}`;
-  const head = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60">${headInner}</svg>`;
+  const head = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 60 64">${headInner}</svg>`;
   const full = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 100">
 <g ${S}><rect x="20" y="78" width="8" height="18" rx="4" fill="#555"/><rect x="32" y="78" width="8" height="18" rx="4" fill="#555"/>
 <path d="M14 84 Q12 56 30 54 Q48 56 46 84 Z" fill="${shirt}"/>

@@ -75,7 +75,7 @@ export class App {
     const chars = el.querySelector('.chars')!;
     for (const c of CHARACTERS) {
       const b = h(`<button class="char ${settings.get().character === c.id ? 'sel' : ''}"><img alt=""><small>${c.name}</small></button>`);
-      (b.querySelector('img') as HTMLImageElement).src = sprite(c.full).img.src;
+      (b.querySelector('img') as HTMLImageElement).src = sprite(c.head).img.src;
       b.onclick = () => {
         sfx.tap(); settings.set({ character: c.id });
         chars.querySelectorAll('.char').forEach(x => x.classList.remove('sel')); b.classList.add('sel');
